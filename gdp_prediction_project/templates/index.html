@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GDP Prediction Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="page-home">
+    <div class="page-shell">
+        <div class="orb orb-a"></div>
+        <div class="orb orb-b"></div>
+
+        <main class="split-layout">
+            <section class="panel hero-panel" data-animate>
+                <p class="eyebrow">Economic Signal Lab</p>
+                <h1>Forecast GDP per capita with a cleaner, smarter interface.</h1>
+                <p class="lead">
+                    Use a trained linear regression model to explore country-level GDP per capita estimates
+                    from historical World Bank data.
+                </p>
+
+                <div class="insight-grid">
+                    <article class="insight-card">
+                        <span class="insight-label">Coverage</span>
+                        <strong>{{ min_year }} - {{ max_year }}</strong>
+                        <p>Historical year range available in the dataset.</p>
+                    </article>
+                    <article class="insight-card">
+                        <span class="insight-label">Model</span>
+                        <strong>Linear Regression</strong>
+                        <p>Fast estimate based on country encoding and year trend.</p>
+                    </article>
+                    <article class="insight-card">
+                        <span class="insight-label">Dataset</span>
+                        <strong>Current US$</strong>
+                        <p>Predictions reflect GDP per capita measured in US dollars.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="panel form-panel" data-animate>
+                <div class="panel-intro">
+                    <p class="panel-kicker">Prediction Input</p>
+                    <h2>Run a new estimate</h2>
+                    <p class="panel-copy">Select a country and year to generate a prediction.</p>
+                </div>
+
+                <form class="predict-form" action="{{ url_for('predict') }}" method="post">
+                    <div class="field-group">
+                        <label for="country">Country</label>
+                        <select id="country" name="country" required>
+                            <option value="">Select a country</option>
+                            {% for country in countries %}
+                            <option value="{{ country }}" {% if selected_country == country %}selected{% endif %}>
+                                {{ country }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="year">Year</label>
+                        <input
+                            id="year"
+                            type="number"
+                            name="year"
+                            placeholder="Enter year"
+                            value="{{ selected_year }}"
+                            min="{{ min_year }}"
+                            max="{{ max_year }}"
+                            required
+                        >
+                        <p class="field-note">Use a year between {{ min_year }} and {{ max_year }}.</p>
+                    </div>
+
+                    <button class="primary-button" type="submit">Generate Prediction</button>
+                </form>
+
+                {% if error %}
+                <div class="message message-error" role="alert">{{ error }}</div>
+                {% endif %}
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</body>
+</html>

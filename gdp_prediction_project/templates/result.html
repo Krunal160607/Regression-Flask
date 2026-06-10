@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="page-result">
+    <div class="page-shell">
+        <div class="orb orb-a"></div>
+        <div class="orb orb-c"></div>
+
+        <main class="result-layout">
+            <section class="panel result-panel" data-animate>
+                <p class="eyebrow">Prediction Complete</p>
+                <h1>Estimated GDP per capita</h1>
+
+                <div class="result-figure">
+                    <span class="result-unit">USD</span>
+                    <strong class="result-value">{{ formatted_prediction }}</strong>
+                </div>
+
+                <div class="summary-grid">
+                    <article class="summary-card">
+                        <span>Country</span>
+                        <strong>{{ country }}</strong>
+                    </article>
+                    <article class="summary-card">
+                        <span>Year</span>
+                        <strong>{{ year }}</strong>
+                    </article>
+                    <article class="summary-card">
+                        <span>Status</span>
+                        <strong>Model Ready</strong>
+                    </article>
+                </div>
+
+                <p class="result-copy">{{ prediction_text }}</p>
+
+                <div class="action-row">
+                    <a class="secondary-button" href="{{ url_for('home') }}">Make Another Prediction</a>
+                </div>
+            </section>
+
+            <aside class="panel context-panel" data-animate>
+                <p class="panel-kicker">Model Context</p>
+                <h2>How to read this result</h2>
+                <p class="panel-copy">
+                    This value is a statistical estimate generated from historical GDP per capita data,
+                    using the selected country and year as model inputs.
+                </p>
+
+                <div class="context-list">
+                    <div class="context-item">
+                        <span class="context-label">Signal 1</span>
+                        <strong>Country encoding</strong>
+                    </div>
+                    <div class="context-item">
+                        <span class="context-label">Signal 2</span>
+                        <strong>Year trend</strong>
+                    </div>
+                    <div class="context-item">
+                        <span class="context-label">Output</span>
+                        <strong>GDP per capita in current US$</strong>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</body>
+</html>
